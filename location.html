@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Location Finder</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            transition: background 0.3s, color 0.3s;
+        }
+        
+        body.light {
+            background: #f3f5f8;
+            color: #222;
+        }
+        
+        body.dark {
+            background: #121212;
+            color: #f1f1f1;
+        }
+        
+        body.modern {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+        
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(6px);
+        }
+        
+        body.light header {
+            background: #fff;
+            color: #222;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        body.dark header {
+            background: #1e1e1e;
+            color: white;
+        }
+        
+        body.modern header {
+            background: rgba(0, 0, 0, 0.3);
+            color: white;
+        }
+        
+        .title {
+            font-size: 20px;
+            font-weight: 600;
+        }
+        
+        .menu-button {
+            cursor: pointer;
+        }
+        
+        .content {
+            padding: 90px 20px 120px;
+        }
+        
+        .info-box {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        body.light .info-box {
+            background: #fff;
+            color: #222;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        
+        body.dark .info-box {
+            background: #1f1f1f;
+        }
+        
+        .info-box p {
+            margin: 10px 0;
+            font-size: 16px;
+        }
+        
+        .info-box a {
+            color: #00c4ff;
+            text-decoration: none;
+        }
+        
+        button.detect-btn {
+            padding: 12px 20px;
+            font-size: 16px;
+            border: none;
+            background: #3498db;
+            color: white;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            margin-bottom: 20px;
+        }
+        
+        .bottom-bar {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            justify-content: space-around;
+            padding: 8px 0;
+            z-index: 1000;
+            backdrop-filter: blur(6px);
+        }
+        
+        .bottom-bar button {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        
+        .bottom-bar .material-icons {
+            display: block;
+            font-size: 22px;
+        }
+        
+        .menu-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .settings-popup {
+            position: fixed;
+            top: 60px;
+            right: 20px;
+            width: 200px;
+            background: rgba(0, 0, 0, 0.95);
+            color: white;
+            border-radius: 10px;
+            padding: 10px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+            z-index: 1500;
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        
+        .settings-popup.show {
+            display: block;
+        }
+        
+        .settings-popup label {
+            margin-top: 10px;
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        
+        .settings-popup select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 6px;
+            border: none;
+            background: #2c3e50;
+            color: white;
+        }
+        
+        body.modern .settings-popup {
+            background: rgba(0, 0, 0, 0.85);
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .menu-button {
+            cursor: pointer;
+            padding: 8px;
+            margin-right: 25px;
+            /* pull it away from the edge */
+            font-size: 24px;
+            border-radius: 8px;
+            transition: background 0.2s;
+        }
+        
+        .menu-button:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+
+<body class="modern">
+    <header>
+        <div class="title">📍 Location Finder</div>
+        <div class="menu-button material-icons" onclick="togglePopup()">more_vert</div>
+    </header>
+
+    <div class="content">
+        <button class="detect-btn" onclick="getLocation()">Find My Location</button>
+        <div class="info-box" id="locationInfo">
+            <p>Click the button to detect your district, taluk, and nearby bus stop.</p>
+        </div>
+    </div>
+
+    <div class="bottom-bar">
+        <button onclick="location.href='index.html'">
+      <span class="material-icons">home</span>Home
+    </button>
+        <button onclick="location.href='live.html'">
+      <span class="material-icons">directions_bus</span>Live
+    </button>
+        <button onclick="location.href='location.html'">
+      <span class="material-icons">my_location</span>Locate
+    </button>
+        <button onclick="location.href='add.html'">
+      <span class="material-icons">add_circle</span>Add
+    </button>
+    </div>
+
+
+
+    <div class="settings-popup" id="settingsPopup">
+
+        </select>
+        <label for="modeSelect">Mode</label>
+        <select id="modeSelect" onchange="changeMode(this.value)">
+            <option value="finder">Finder (District List)</option>
+            <option value="searcher" > Searcher (Search Bar)</option>
+        </select>
+    </div>
+
+    <script>
+        // District and Taluk data map
+        const districtTalukMap = {
+            "Ariyalur": ["Ariyalur", "Sendurai", "Udayarpalayam", "Andimadam"],
+            "Chengalpattu": ["Chengalpattu", "Madurantakam", "Tambaram", "Thiruporur", "Tirukalukundram", "Vandalur"],
+            "Chennai": ["Egmore", "Guindy", "Mylapore", "Perambur", "Tondiarpet", "Alandur", "Ambattur", "Anna Nagar"],
+            "Coimbatore": ["Coimbatore North", "Coimbatore South", "Mettupalayam", "Pollachi", "Annur", "Kinathukadavu", "Sulur"],
+            "Cuddalore": ["Cuddalore", "Panruti", "Chidambaram", "Kattumannarkoil", "Kurinjipadi", "Tittakudi", "Vriddachalam"],
+            "Dharmapuri": ["Dharmapuri", "Harur", "Pappireddipatti", "Palacode", "Pennagaram", "Nallampalli"],
+            "Dindigul": ["Dindigul", "Palani", "Oddanchatram", "Vedasandur", "Nilakkottai", "Kodaikanal"],
+            "Erode": ["Erode", "Perundurai", "Sathyamangalam", "Gobichettipalayam", "Bhavani"],
+            "Kallakurichi": ["Kallakurichi", "Chinnasalem", "Ulundurpet", "Sankarapuram"],
+            "Kancheepuram": ["Kancheepuram", "Uthiramerur", "Sriperumbudur"],
+            "Kanniyakumari": ["Nagercoil", "Kalkulam", "Vilavancode", "Agastheeswaram"],
+            "Karur": ["Karur", "Aravakurichi", "Kulithalai", "Krishnarayapuram"],
+            "Krishnagiri": ["Krishnagiri", "Hosur", "Uthangarai", "Denkanikottai"],
+            "Madurai": ["Madurai North", "Madurai South", "Melur", "Thirumangalam", "Usilampatti"],
+            "Mayiladuthurai": ["Mayiladuthurai", "Sembanarkoil", "Tharangambadi"],
+            "Nagapattinam": ["Nagapattinam", "Kilvelur", "Vedaranyam"],
+            "Namakkal": ["Namakkal", "Tiruchengode", "Paramathi-Velur"],
+            "Nilgiris": ["Udhagamandalam", "Coonoor", "Gudalur", "Kotagiri"],
+            "Perambalur": ["Perambalur", "Veppanthattai", "Kunnam"],
+            "Pudukkottai": ["Pudukkottai", "Illuppur", "Alangudi", "Aranthangi"],
+            "Ramanathapuram": ["Ramanathapuram", "Paramakudi", "Mudukulathur", "Rameswaram"],
+            "Ranipet": ["Ranipet", "Arcot", "Walajah"],
+            "Salem": ["Salem", "Mettur", "Attur", "Edappadi", "Sankagiri", "Yercaud"],
+            "Sivagangai": ["Sivagangai", "Karaikudi", "Manamadurai", "Thirupuvanam"],
+            "Tenkasi": ["Tenkasi", "Sankarankovil", "Kadayanallur", "Vikramasingapuram"],
+            "Thanjavur": ["Thanjavur", "Pattukkottai", "Kumbakonam", "Orathanadu"],
+            "Theni": ["Theni", "Bodinayakanur", "Periyakulam", "Andipatti"],
+            "Thoothukudi": ["Thoothukudi", "Tiruchendur", "Srivaikuntam", "Ettayapuram"],
+            "Tiruchirappalli": ["Tiruchirappalli", "Lalgudi", "Srirangam", "Musiri", "Thuraiyur"],
+            "Tirunelveli": ["Tirunelveli", "Ambasamudram", "Cheranmahadevi", "Sankarankovil"],
+            "Tirupathur": ["Tirupathur", "Vaniyambadi", "Ambur"],
+            "Tiruppur": ["Tiruppur", "Avinashi", "Dharapuram", "Udumalaipettai"],
+            "Tiruvallur": ["Tiruvallur", "Ponneri", "Ambattur", "Gummidipoondi"],
+            "Tiruvannamalai": ["Tiruvannamalai", "Cheyyar", "Polur", "Arani"],
+            "Tiruvarur": ["Tiruvarur", "Mannargudi", "Nannilam"],
+            "Vellore": ["Vellore", "Gudiyatham", "Katpadi", "Vaniyambadi"],
+            "Viluppuram": ["Viluppuram", "Tindivanam", "Gingee", "Kallakurichi"],
+            "Virudhunagar": ["Virudhunagar", "Rajapalayam", "Sivakasi", "Aruppukkottai"]
+        };
+
+        function togglePopup() {
+            const popup = document.getElementById("settingsPopup");
+            popup.classList.toggle("show");
+        }
+
+        function changeTheme(theme) {
+            document.body.className = theme;
+            localStorage.setItem("theme", theme);
+        }
+
+        function changeMode(mode) {
+            localStorage.setItem("mode", mode);
+            if (mode === "searcher") {
+                window.location.href = "searcher.html";
+            } else if (mode === "finder") {
+                window.location.href = "location.html";
+            }
+        }
+
+        window.onload = () => {
+            const savedTheme = localStorage.getItem("theme") || "modern";
+            document.body.className = savedTheme;
+            document.getElementById("themeSelect").value = savedTheme;
+
+            const savedMode = localStorage.getItem("mode") || "finder";
+            const modeSelect = document.getElementById("modeSelect");
+            if (modeSelect) {
+                modeSelect.value = savedMode;
+            }
+        };
+
+
+        // Normalize string
+        function normalizeName(name) {
+            if (!name) return "";
+            return name.trim().toLowerCase();
+        }
+
+        function getLocation() {
+            const infoDiv = document.getElementById("locationInfo");
+            infoDiv.innerHTML = "<p>Detecting location...</p>";
+
+            if (!navigator.geolocation) {
+                infoDiv.innerHTML = "<p>Geolocation not supported by your browser.</p>";
+                return;
+            }
+
+            navigator.geolocation.getCurrentPosition(async(position) => {
+                const lat = position.coords.latitude;
+                const lon = position.coords.longitude;
+
+                try {
+                    const res = await fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=json&addressdetails=1`);
+                    if (!res.ok) throw new Error("Reverse geocoding failed");
+
+                    const data = await res.json();
+                    const address = data.address || {};
+
+                    let district = address.district || address.state_district || "Unknown";
+                    let taluk = address.county || address.suburb || "Unknown";
+                    const village = address.village || address.town || address.city || "Unknown";
+
+                    const normalizedDistrict = normalizeName(district);
+                    const normalizedTaluk = normalizeName(taluk);
+
+                    const matchedDistrictKey = Object.keys(districtTalukMap).find(d => normalizeName(d) === normalizedDistrict);
+
+                    let districtHtml = `<strong>District:</strong> ${district}`;
+                    let talukHtml = `<strong>Taluk:</strong> ${taluk}`;
+
+                    if (matchedDistrictKey) {
+                        const taluks = districtTalukMap[matchedDistrictKey].map(t => normalizeName(t));
+                        if (!taluks.includes(normalizedTaluk)) {
+                            talukHtml += ` <span style="color: orange;">(Taluk not found in district, please verify)</span>`;
+                        }
+                    } else {
+                        districtHtml += ` <span style="color: red;">(District not recognized)</span>`;
+                        talukHtml += ` <span style="color: red;">(Taluk check skipped)</span>`;
+                    }
+
+                    infoDiv.innerHTML = `
+                    <p>${districtHtml}</p>
+                    <p>${talukHtml}</p>
+                    <p><strong>Village:</strong> <a href="${village.toLowerCase().replace(/\s+/g, '-')}.html">${village}</a></p>
+                    <p><strong>Nearby Bus Stop:</strong> Searching...</p>
+                `;
+
+                    fetchNearbyBusStops(lat, lon);
+
+                } catch (err) {
+                    infoDiv.innerHTML = `<p>Error getting location details: ${err.message}</p>`;
+                }
+
+            }, () => {
+                infoDiv.innerHTML = "<p>Location access denied or unavailable.</p>";
+            });
+        }
+
+        function fetchNearbyBusStops(lat, lon) {
+            setTimeout(() => {
+                const infoDiv = document.getElementById("locationInfo");
+                infoDiv.innerHTML += `<p>Bus Stop: Central Bus Station (500m away)</p>`;
+            }, 1500);
+        }
+
+        window.onload = () => {
+            const savedTheme = localStorage.getItem("theme") || "modern";
+            document.body.className = savedTheme;
+            document.getElementById("themeSelect").value = savedTheme;
+
+            const savedMode = localStorage.getItem("mode") || "finder";
+            document.getElementById("modeSelect").value = savedMode;
+        };
+        window.onload = () => {
+            const savedTheme = localStorage.getItem("theme") || "modern";
+            document.body.className = savedTheme;
+            document.getElementById("themeSelect").value = savedTheme;
+
+            const savedMode = localStorage.getItem("mode") || "finder";
+            document.getElementById("modeSelect").value = savedMode;
+
+            renderMode(savedMode); // apply selected mode
+        };
+    </script>
+
+</body>
+
+</html>

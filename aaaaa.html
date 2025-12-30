@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aris Bus - Home</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            padding: 20px;
+            transition: background 0.3s, color 0.3s;
+        }
+        
+        h2 {
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        li {
+            background: rgba(255, 255, 255, 0.08);
+            margin: 10px 0;
+            padding: 14px;
+            border-radius: 10px;
+        }
+        
+        .remove-btn,
+        .live-btn {
+            margin-top: 6px;
+            border: none;
+            padding: 6px 10px;
+            font-size: 13px;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .remove-btn {
+            background: crimson;
+            color: white;
+        }
+        
+        .live-btn {
+            background: #27ae60;
+            color: white;
+        }
+        
+        .material-icons {
+            vertical-align: middle;
+            font-size: 18px;
+        }
+        
+        body.light {
+            background: #f3f5f8;
+            color: #222;
+        }
+        
+        body.light li {
+            background: #fff;
+            color: #000;
+        }
+        
+        body.dark {
+            background: #121212;
+            color: #f1f1f1;
+        }
+        
+        body.dark li {
+            background: #1e1e1e;
+        }
+        
+        body.modern {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+        
+        body.modern li {
+            background: rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+
+<body>
+    <h2><span class="material-icons">push_pin</span> Your Pinned Buses</h2>
+    <ul id="pinnedList"></ul>
+
+    <script>
+        function loadPins() {
+            const pins = JSON.parse(localStorage.getItem("pinnedBuses")) || [];
+            const list = document.getElementById("pinnedList");
+            list.innerHTML = "";
+
+            if (pins.length === 0) {
+                list.innerHTML = "<li>No pinned buses yet.</li>";
+                return;
+            }
+
+            pins.forEach((p, index) => {
+                const li = document.createElement("li");
+                li.innerHTML = `
+          <strong>${p.bus}</strong> (${p.type}) → ${p.to} at <strong>${p.time}</strong><br>
+          <small>From: ${p.stop}</small><br>
+          <div style="margin-top: 8px; display: flex; gap: 10px;">
+            <button class="remove-btn" onclick="removePin(${index})">
+              <span class="material-icons">delete</span> Remove
+            </button>
+            <button class="live-btn" onclick="goToLive('${p.bus}')">
+              <span class="material-icons">gps_fixed</span> Live
+            </button>
+          </div>
+        `;
+                list.appendChild(li);
+            });
+        }
+
+        function removePin(index) {
+            let pins = JSON.parse(localStorage.getItem("pinnedBuses")) || [];
+            pins.splice(index, 1);
+            localStorage.setItem("pinnedBuses", JSON.stringify(pins));
+            loadPins();
+        }
+
+        function goToLive(busName) {
+            const encodedBus = encodeURIComponent(busName);
+            window.location.href = `live.html?bus=${encodedBus}`;
+        }
+
+        window.onload = () => {
+            const savedTheme = localStorage.getItem("theme") || "modern";
+            document.body.className = savedTheme;
+            loadPins();
+        };
+    </script>
+</body>
+
+</html>

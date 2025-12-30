@@ -1,0 +1,66 @@
+{
+    "rajapalayam-new": [{
+            "bus": "SR 109",
+            "type": "Private",
+            "time": "09:15",
+            "to": "Tirunelveli",
+            "stop": "Rajapalayam New Bus Stand"
+        },
+        {
+            "bus": "TNSTC 42",
+            "type": "Government",
+            "time": "10:30",
+            "to": "Sankarankovil",
+            "stop": "Rajapalayam New Bus Stand"
+        },
+        {
+            "bus": "Jeyam Travels",
+            "type": "Private",
+            "time": "11:45",
+            "to": "Madurai",
+            "stop": "Rajapalayam New Bus Stand"
+        },
+        {
+            "bus": "TN 45 Z 3321",
+            "type": "Government",
+            "time": "14:00",
+            "to": "Coimbatore",
+            "stop": "Rajapalayam New Bus Stand"
+        },
+        {
+            "bus": "Vivegam",
+            "type": "Private",
+            "time": "17:45",
+            "to": "Chennai",
+            "stop": "Rajapalayam New Bus Stand"
+        },
+        {
+            "bus": "A1 Express",
+            "type": "Private",
+            "time": "06:30",
+            "to": "Nagercoil",
+            "stop": "Rajapalayam New Bus Stand"
+        },
+        {
+            "bus": "TNSTC 88",
+            "type": "Government",
+            "time": "13:20",
+            "to": "Tenkasi",
+            "stop": "Rajapalayam New Bus Stand"
+        },
+        {
+            "bus": "Suresh Express",
+            "type": "Private",
+            "time": "19:00",
+            "to": "Salem",
+            "stop": "Rajapalayam New Bus Stand"
+        },
+        {
+            "bus": "Super TNSTC",
+            "type": "Government",
+            "time": "21:15",
+            "to": "Trichy",
+            "stop": "Rajapalayam New Bus Stand"
+        }
+    ]
+}

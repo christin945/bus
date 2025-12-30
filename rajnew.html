@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rajapalayam New Bus Stand</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            transition: background 0.3s, color 0.3s;
+            padding-bottom: 100px;
+        }
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            font-weight: 600;
+            font-size: 18px;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            backdrop-filter: blur(8px);
+        }
+        
+        .back-button {
+            text-decoration: none;
+            font-size: 20px;
+            color: inherit;
+        }
+        
+        .header-title {
+            flex: 1;
+            text-align: center;
+        }
+        
+        .search-wrapper {
+            padding: 80px 20px 10px;
+        }
+        
+        #searchInput {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            font-size: 16px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .section-title {
+            font-weight: 600;
+            font-size: 18px;
+            margin: 20px 20px 10px;
+        }
+        
+        .bus-list {
+            list-style: none;
+            padding: 0 20px;
+        }
+        
+        .bus-list li {
+            background: rgba(255, 255, 255, 0.08);
+            margin: 10px 0;
+            padding: 14px;
+            border-radius: 10px;
+            transition: all 0.2s ease;
+        }
+        
+        .pin-btn {
+            margin-top: 8px;
+            background: #2980b9;
+            color: white;
+            border: none;
+            padding: 6px 10px;
+            font-size: 13px;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .material-icons {
+            font-size: 18px;
+        }
+        
+        body.light {
+            background: #f3f5f8;
+            color: #222;
+        }
+        
+        body.light .bus-list li {
+            background: #fff;
+            color: #000;
+        }
+        
+        body.light header {
+            background: #ffffff;
+            color: #222;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        body.dark {
+            background: #121212;
+            color: #f1f1f1;
+        }
+        
+        body.dark .bus-list li {
+            background: #1e1e1e;
+        }
+        
+        body.dark header {
+            background: #1e1e1e;
+        }
+        
+        body.modern {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+        
+        body.modern .bus-list li {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        body.modern header {
+            background: rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <a href="index.HTML" class="back-button">←</a>
+        <div class="header-title">Rajapalayam New Bus Stand</div>
+        <div style="width: 20px;"></div>
+    </header>
+
+    <div class="search-wrapper">
+        <input type="text" id="searchInput" placeholder="Search destination..." oninput="filterBuses()" />
+    </div>
+
+    <div id="morningSection">
+        <div class="section-title">🕖 Morning</div>
+        <ul id="morningList" class="bus-list"></ul>
+    </div>
+
+    <div id="afternoonSection">
+        <div class="section-title">🌇 Afternoon</div>
+        <ul id="afternoonList" class="bus-list"></ul>
+    </div>
+
+    <div id="eveningSection">
+        <div class="section-title">🌙 Evening</div>
+        <ul id="eveningList" class="bus-list"></ul>
+    </div>
+
+
+
+    <script>
+        let buses = [];
+
+        async function loadData() {
+            try {
+                const response = await fetch("buses.json");
+                const data = await response.json();
+                buses = data["rajapalayam-new"] || [];
+                renderBuses();
+            } catch (err) {
+                alert("Failed to load buses.json");
+                console.error(err);
+            }
+        }
+
+        function renderBuses(filtered = buses) {
+            const morningList = document.getElementById("morningList");
+            const afternoonList = document.getElementById("afternoonList");
+            const eveningList = document.getElementById("eveningList");
+
+            morningList.innerHTML = "";
+            afternoonList.innerHTML = "";
+            eveningList.innerHTML = "";
+
+            filtered.forEach(bus => {
+                const li = document.createElement("li");
+                li.innerHTML = `
+          <strong>${bus.bus}</strong> (${bus.type}) → <strong>${bus.to}</strong><br>
+          <small>Departure: ${bus.time}</small><br>
+          <button class="pin-btn" onclick='pinBus(${JSON.stringify(bus)})'>
+            <span class="material-icons">push_pin</span> Pin
+          </button>
+        `;
+
+                const hour = parseInt(bus.time.split(":")[0]);
+                if (hour < 12) morningList.appendChild(li);
+                else if (hour < 18) afternoonList.appendChild(li);
+                else eveningList.appendChild(li);
+            });
+        }
+
+        function filterBuses() {
+            const keyword = document.getElementById("searchInput").value.toLowerCase();
+            const filtered = buses.filter(b => b.to.toLowerCase().includes(keyword));
+            renderBuses(filtered);
+        }
+
+        function pinBus(bus) {
+            const pins = JSON.parse(localStorage.getItem("pinnedBuses")) || [];
+            pins.push(bus);
+            localStorage.setItem("pinnedBuses", JSON.stringify(pins));
+            alert("Bus pinned to home!");
+        }
+
+        window.onload = () => {
+            document.body.className = localStorage.getItem("theme") || "modern";
+            loadData();
+        };
+    </script>
+
+
+</body>
+
+</html>

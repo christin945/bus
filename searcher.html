@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aris Bus - Home</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+            transition: background 0.3s, color 0.3s;
+        }
+        /* LIGHT THEME */
+        
+        body.light {
+            background: linear-gradient(to bottom, #ffffff, #f3f5f8);
+            color: #222;
+        }
+        
+        body.light header {
+            background: rgba(255, 255, 255, 0.9);
+            color: #222;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        }
+        
+        body.light .bottom-bar {
+            background: rgba(245, 245, 245, 0.95);
+            color: #222;
+            backdrop-filter: blur(6px);
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.08);
+        }
+        
+        body.light .bottom-bar button {
+            color: #222;
+            font-weight: 500;
+        }
+        
+        body.light .bottom-bar button:hover {
+            background-color: rgba(0, 0, 0, 0.05);
+            border-radius: 10px;
+        }
+        
+        body.light .district-list li a {
+            background: #ffffff;
+            color: #222;
+            margin: 10px 15px;
+            padding: 14px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            transition: all 0.25s ease;
+        }
+        
+        body.light .district-list li a:hover {
+            background: #f1f1f1;
+            transform: scale(1.02);
+        }
+        
+        body.light .search-bar input {
+            background-color: #ffffff;
+            color: #222;
+            border: none;
+            border-radius: 10px;
+            padding: 12px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        body.light .settings-popup {
+            background: rgba(255, 255, 255, 0.98);
+            color: #222;
+            border: 1px solid #ccc;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+        }
+        /* DARK THEME */
+        
+        body.dark {
+            background: linear-gradient(to bottom, #0a0a0a, #1a1a1a);
+            color: #f1f1f1;
+        }
+        
+        body.dark header {
+            background: rgba(30, 30, 30, 0.95);
+            color: #ffffff;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+        }
+        
+        body.dark .bottom-bar {
+            background: rgba(20, 20, 20, 0.95);
+            backdrop-filter: blur(6px);
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.5);
+        }
+        
+        body.dark .district-list li a {
+            background: #1e1e1e;
+            color: #f1f1f1;
+            margin: 10px 15px;
+            padding: 14px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+            transition: all 0.25s ease;
+        }
+        
+        body.dark .district-list li a:hover {
+            background: #2b2b2b;
+            transform: scale(1.02);
+        }
+        
+        body.dark .search-bar input {
+            background-color: #121212;
+            color: #eee;
+            border: none;
+            border-radius: 10px;
+            padding: 12px;
+            box-shadow: 0 2px 8px rgba(255, 255, 255, 0.05);
+        }
+        
+        body.dark .settings-popup {
+            background: rgba(30, 30, 30, 0.95);
+            color: #f1f1f1;
+            border: 1px solid #444;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.7);
+        }
+        /* MODERN THEME */
+        
+        body.modern {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+        
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(6px);
+        }
+        
+        .title {
+            font-size: 22px;
+            font-weight: bold;
+        }
+        
+        .menu-button {
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        .search-bar {
+            margin-top: 65px;
+            padding: 15px;
+        }
+        
+        .search-bar input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 10px;
+            font-size: 16px;
+            border: none;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+        
+        ul.district-list {
+            list-style: none;
+            padding: 0 0 100px;
+            margin: 0;
+        }
+        
+        .district-list li a {
+            display: block;
+            padding: 15px 20px;
+            text-decoration: none;
+            color: inherit;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: background 0.3s;
+        }
+        
+        .district-list li a:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        body.modern .district-list li a {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            margin: 8px 10px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+        }
+        
+        body.modern .district-list li a:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: scale(1.03);
+        }
+        
+        .bottom-bar {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            justify-content: space-around;
+            padding: 8px 0;
+            z-index: 1000;
+            backdrop-filter: blur(6px);
+        }
+        
+        .bottom-bar button {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        
+        .bottom-bar .material-icons {
+            display: block;
+            font-size: 22px;
+        }
+        
+        body.modern .bottom-bar {
+            background: rgba(0, 0, 0, 0.5);
+        }
+        
+        body.modern header {
+            background: rgba(0, 0, 0, 0.4);
+        }
+        
+        .settings-popup {
+            position: fixed;
+            top: 60px;
+            right: 10px;
+            width: 240px;
+            background: rgba(0, 0, 0, 0.95);
+            color: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+            z-index: 2000;
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        
+        .settings-popup.show {
+            display: block;
+        }
+        
+        .settings-popup label {
+            margin-top: 10px;
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        
+        .settings-popup select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 6px;
+            border: none;
+            background: #2c3e50;
+            color: white;
+        }
+        
+        body.modern .settings-popup {
+            background: rgba(0, 0, 0, 0.85);
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .menu-button:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .menu-button {
+            cursor: pointer;
+            padding: 8px;
+            margin-right: 5px;
+            /* pull it away from the edge */
+            font-size: 24px;
+            border-radius: 8px;
+            transition: background 0.2s;
+        }
+    </style>
+</head>
+
+<body class="modern">
+    <header>
+        <div class="title">Location searcher</div>
+        <div class="menu-button material-icons" onclick="togglePopup()">more_vert</div>
+    </header>
+
+    <div class="search-bar">
+        <input type="text" id="searchInput" onkeyup="filterDistricts()" placeholder="Search districts...">
+    </div>
+
+
+
+    <ul class="district-list" id="districtList"></ul>
+
+    <div class="bottom-bar">
+        <button onclick="location.href='index.html'">
+        <span class="material-icons">home</span>Home
+    </button>
+        <button onclick="location.href='live.html'">
+        <span class="material-icons">directions_bus</span>Live
+    </button>
+        <button onclick="location.href='location.html'">
+        <span class="material-icons">my_location</span>Locate
+    </button>
+        <button onclick="location.href='add.html'">
+        <span class="material-icons">add_circle</span>Add
+    </button>
+    </div>
+
+
+    <div class="settings-popup" id="settingsPopup">
+
+
+        </select>
+        <label for="modeSelect">Mode</label>
+        <select id="modeSelect" onchange="changeMode(this.value)">
+            <option value="searcher">Searcher (Search Bar)</option>
+            <option value="finder" >Finder (District List)</option>
+        </select>
+    </div>
+    </div>
+
+    <script>
+        const districts = [
+            "Ariyalur", "Chengalpattu", "Chennai", "Coimbatore", "Cuddalore", "Dharmapuri",
+            "Dindigul", "Erode", "Kallakurichi", "Kanchipuram", "Karur", "Krishnagiri",
+            "Madurai", "Mayiladuthurai", "Nagapattinam", "Kanyakumari", "Namakkal",
+            "Perambalur", "Pudukkottai", "Ramanathapuram", "Ranipet", "Salem", "Sivagangai",
+            "Tenkasi", "Thanjavur", "Theni", "Tiruvallur", "Tiruvarur", "Thoothukudi",
+            "Tiruchirappalli", "Tirunelveli", "Tirupathur", "Tiruppur", "Tiruvannamalai",
+            "TheNilgiris", "Vellore", "Viluppuram", "Virudhunagar"
+        ];
+
+        const districtList = document.getElementById("districtList");
+        districts.forEach(d => {
+            const li = document.createElement("li");
+            const a = document.createElement("a");
+            a.href = d.toLowerCase().replace(/\s+/g, '-') + ".html";
+            a.textContent = d;
+            li.appendChild(a);
+            districtList.appendChild(li);
+        });
+
+        function filterDistricts() {
+            const input = document.getElementById("searchInput").value.toLowerCase();
+            const items = districtList.getElementsByTagName("li");
+            for (let i = 0; i < items.length; i++) {
+                const text = items[i].textContent.toLowerCase();
+                items[i].style.display = text.includes(input) ? "block" : "none";
+            }
+        }
+
+        function togglePopup() {
+            const popup = document.getElementById("settingsPopup");
+            popup.classList.toggle("show");
+        }
+
+        function changeTheme(theme) {
+            document.body.className = theme;
+            localStorage.setItem("theme", theme);
+        }
+
+        window.onload = () => {
+            const savedTheme = localStorage.getItem("theme");
+            if (savedTheme) {
+                document.body.className = savedTheme;
+                document.getElementById("themeSelect").value = savedTheme;
+            } else {
+                document.body.className = "modern";
+                document.getElementById("themeSelect").value = "modern";
+            }
+        }
+
+        function goToSearcher() {
+            document.body.style.opacity = 0;
+            setTimeout(() => {
+                location.href = 'searcher.html';
+            }, 200);
+        }
+        // Handle theme selection
+        function changeTheme(theme) {
+            document.body.className = theme;
+            localStorage.setItem("theme", theme);
+        }
+
+        // Handle mode selection
+        function changeMode(mode) {
+            localStorage.setItem("mode", mode);
+            if (mode === "finder") {
+                window.location.href = "searcher.html"; // go to finder page
+            }
+        }
+
+        // Toggle settings popup
+        function togglePopup() {
+            const popup = document.getElementById("settingsPopup");
+            popup.classList.toggle("show");
+        }
+
+        // On load, apply saved theme and set default mode to searcher
+        window.onload = () => {
+            // Load and apply theme
+            const savedTheme = localStorage.getItem("theme") || "modern";
+            document.body.className = savedTheme;
+            document.getElementById("themeSelect").value = savedTheme;
+
+            // Set mode dropdown to "searcher"
+            document.getElementById("modeSelect").value = "searcher";
+        }
+        const allItems = ["Chennai", "Chengalpattu", "Chinnalapatti", "Chathiram Bus Stand", "Chatrapatti", "Central Bus Stand"];
+
+        function filterSuggestions(input) {
+            return allItems.filter(item => item.toLowerCase().includes(input.toLowerCase()));
+        }
+        navigator.geolocation.getCurrentPosition(position => {
+            const lat = position.coords.latitude;
+            const lon = position.coords.longitude;
+            console.log("Your location:", lat, lon);
+
+            // Use lat/lon to fetch nearby bus stops, districts, or cities
+        });
+    </script>
+
+    </script>
+</body>
+
+</html>

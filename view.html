@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>View Bus Timings</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 20px;
+            transition: background 0.3s, color 0.3s;
+        }
+        
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .bus-card {
+            background: white;
+            padding: 16px;
+            margin-bottom: 12px;
+            border-radius: 10px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+            position: relative;
+            transition: background 0.3s, color 0.3s;
+        }
+        
+        .bus-card h3 {
+            margin: 0 0 8px;
+            font-size: 18px;
+        }
+        
+        .bus-card p {
+            margin: 6px 0;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .material-icons {
+            font-size: 18px;
+            margin-right: 8px;
+            color: #555;
+        }
+        
+        .delete-icon {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            cursor: pointer;
+            color: #e74c3c;
+            font-size: 20px;
+            transition: transform 0.2s ease;
+        }
+        
+        .delete-icon:hover {
+            transform: scale(1.2);
+        }
+        
+        .no-data {
+            text-align: center;
+            font-style: italic;
+            margin-top: 40px;
+        }
+        
+        .back-btn {
+            display: block;
+            margin: 30px auto;
+            padding: 10px 20px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+        /* Theme: Light */
+        
+        body.light {
+            background: linear-gradient(to bottom, #ffffff, #f3f5f8);
+            color: #222;
+        }
+        
+        body.light .bus-card {
+            background: #fff;
+            color: #222;
+        }
+        /* Theme: Dark */
+        
+        body.dark {
+            background: linear-gradient(to bottom, #0a0a0a, #1a1a1a);
+            color: #f1f1f1;
+        }
+        
+        body.dark .bus-card {
+            background: #1e1e1e;
+            color: #f1f1f1;
+        }
+        /* Theme: Modern */
+        
+        body.modern {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+        
+        body.modern .bus-card {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Saved Bus Timings</h2>
+    <div id="busList"></div>
+    <button class="back-btn" onclick="location.href='add.html'">⬅ Back to Add</button>
+
+    <script>
+        const busList = document.getElementById('busList');
+
+        function renderBusList() {
+            const buses = JSON.parse(localStorage.getItem('busTimings') || '[]');
+            busList.innerHTML = '';
+
+            if (buses.length === 0) {
+                busList.innerHTML = '<p class="no-data">No bus timings added yet.</p>';
+                return;
+            }
+
+            buses.forEach((bus, index) => {
+                        const card = document.createElement('div');
+                        card.className = 'bus-card';
+                        card.innerHTML = `
+          <span class="material-icons delete-icon" onclick="deleteBus(${index})">delete</span>
+          <h3><span class="material-icons">directions_bus</span> ${bus.name} (${bus.type.toUpperCase()})</h3>
+          <p><span class="material-icons">arrow_forward</span> From: ${bus.from}</p>
+          <p><span class="material-icons">location_on</span> To: ${bus.to}</p>
+          <p><span class="material-icons">schedule</span> Time: ${bus.time}</p>
+          <p><span class="material-icons">map</span> District: ${bus.district}</p>
+          <p><span class="material-icons">place</span> City: ${bus.city}</p>
+          ${bus.type === 'government' ? `<p><span class="material-icons">female</span> Free for Women: ${bus.free}</p>` : ''}
+        `;
+        busList.appendChild(card);
+      });
+    }
+
+    function deleteBus(index) {
+      const buses = JSON.parse(localStorage.getItem('busTimings') || '[]');
+      if (confirm('Are you sure you want to remove this bus timing?')) {
+        buses.splice(index, 1);
+        localStorage.setItem('busTimings', JSON.stringify(buses));
+        renderBusList();
+      }
+    }
+
+    // Apply saved theme on load
+    window.onload = () => {
+      const savedTheme = localStorage.getItem("theme") || "modern";
+      document.body.className = savedTheme;
+      renderBusList();
+    };
+    </script>
+</body>
+
+</html>

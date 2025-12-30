@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Add Bus Timing</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+    <style>
+        body {
+            margin: 0;
+            padding: 0 0 60px;
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+            transition: background 0.3s, color 0.3s;
+        }
+        
+        header {
+            padding: 16px;
+            font-size: 20px;
+            font-weight: 600;
+            text-align: center;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 999;
+            backdrop-filter: blur(8px);
+        }
+        
+        .form-container {
+            padding: 100px 20px 20px;
+        }
+        
+        label {
+            margin-top: 12px;
+            display: block;
+            font-weight: 600;
+        }
+        
+        input,
+        select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 4px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        button {
+            margin-top: 12px;
+            width: 100%;
+            padding: 10px 14px;
+            font-size: 14px;
+            background: #2ecc71;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: background 0.3s;
+        }
+        
+        button:hover {
+            opacity: 0.95;
+        }
+        
+        .detect-btn {
+            background: #e67e22;
+        }
+        
+        .view-btn {
+            background: #3498db;
+        }
+        
+        .material-icons {
+            font-size: 18px;
+            vertical-align: middle;
+        }
+        
+        .detect-btn {
+            background: #e67e22;
+        }
+        
+        .view-btn {
+            background: #3498db;
+        }
+        
+        .bottom-bar {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            justify-content: space-around;
+            padding: 8px 0;
+            z-index: 1000;
+            backdrop-filter: blur(6px);
+        }
+        
+        .bottom-bar button {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 12px;
+            cursor: pointer;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .bottom-bar .material-icons {
+            font-size: 22px;
+            margin-bottom: 2px;
+        }
+        /* THEME STYLES */
+        
+        body.light {
+            background: linear-gradient(to bottom, #ffffff, #f3f5f8);
+            color: #222;
+        }
+        
+        body.light header {
+            background: rgba(255, 255, 255, 0.9);
+            color: #222;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        }
+        
+        body.light .bottom-bar {
+            background: rgba(245, 245, 245, 0.95);
+            color: #222;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.08);
+        }
+        
+        body.light .bottom-bar button {
+            color: #222;
+            font-weight: 500;
+        }
+        
+        body.light .bottom-bar button:hover {
+            background-color: rgba(0, 0, 0, 0.05);
+            border-radius: 10px;
+        }
+        
+        body.dark {
+            background: linear-gradient(to bottom, #0a0a0a, #1a1a1a);
+            color: #f1f1f1;
+        }
+        
+        body.dark header {
+            background: rgba(30, 30, 30, 0.95);
+            color: #ffffff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+        }
+        
+        body.dark .bottom-bar {
+            background: rgba(20, 20, 20, 0.95);
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.5);
+        }
+        
+        body.modern {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+        
+        body.modern header {
+            background: rgba(0, 0, 0, 0.2);
+            color: white;
+        }
+        
+        body.modern .bottom-bar {
+            background: rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+
+<body>
+    <header>Add Bus Timing</header>
+
+    <div class="form-container">
+        <form id="busForm" onsubmit="submitBus(event)">
+            <label for="busType">Bus Type</label>
+            <select id="busType" onchange="toggleBusFields()" required>
+        <option value="">-- Select Type --</option>
+        <option value="private">Private</option>
+        <option value="government">Government</option>
+        <option value="minibus">Mini Bus</option>
+      </select>
+
+            <div id="privateBusFields" class="hidden">
+                <label for="busName">Bus Name</label>
+                <input type="text" id="busName" placeholder="Enter bus name" />
+            </div>
+
+            <div id="governmentBusFields" class="hidden">
+                <label>Free for Women</label>
+                <select id="freeForWomen">
+          <option value="yes">Yes</option>
+          <option value="no">No</option>
+        </select>
+            </div>
+
+            <label for="from">From</label>
+            <input type="text" id="from" required placeholder="Starting point" />
+
+            <label for="to">To</label>
+            <input type="text" id="to" required placeholder="Destination" />
+
+            <label for="time">Time</label>
+            <input type="time" id="time" required />
+
+            <label for="district">District</label>
+            <input type="text" id="district" placeholder="Leave empty to auto detect" />
+
+            <label for="city">City / Village</label>
+            <input type="text" id="city" placeholder="Leave empty to auto detect" />
+
+            <button type="button" class="detect-btn" onclick="detectLocation()">
+        <span class="material-icons">location_on</span> Auto Fill Location
+      </button>
+
+            <button type="submit">
+        <span class="material-icons">check_circle</span> Submit Bus Timing
+      </button>
+
+            <button type="button" class="view-btn" onclick="location.href='view.html'">
+        <span class="material-icons">visibility</span> View Saved Buses
+      </button>
+        </form>
+    </div>
+
+    <div class="bottom-bar">
+        <button onclick="location.href='index.html'">
+      <span class="material-icons">home</span>Home
+    </button>
+        <button onclick="location.href='live.html'">
+      <span class="material-icons">directions_bus</span>Live
+    </button>
+        <button onclick="location.href='searcher.html'">
+      <span class="material-icons">my_location</span>Locate
+    </button>
+        <button onclick="location.href='add.html'">
+      <span class="material-icons">add_circle</span>Add
+    </button>
+    </div>
+
+    <script>
+        function toggleBusFields() {
+            const type = document.getElementById("busType").value;
+            document.getElementById("privateBusFields").classList.toggle("hidden", type !== "private");
+            document.getElementById("governmentBusFields").classList.toggle("hidden", type !== "government");
+        }
+
+        async function detectLocation() {
+            if (!navigator.geolocation) {
+                alert("Geolocation not supported");
+                return;
+            }
+
+            navigator.geolocation.getCurrentPosition(async(position) => {
+                const lat = position.coords.latitude;
+                const lon = position.coords.longitude;
+
+                try {
+                    const res = await fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=json`);
+                    const data = await res.json();
+                    const address = data.address;
+
+                    document.getElementById("district").value = address.district || address.state_district || "";
+                    document.getElementById("city").value = address.town || address.village || address.city || "";
+                } catch (err) {
+                    alert("Error detecting location.");
+                }
+            }, () => {
+                alert("Location access denied.");
+            });
+        }
+
+        function submitBus(e) {
+            e.preventDefault();
+
+            const type = document.getElementById("busType").value;
+            const name = document.getElementById("busName").value || (type === "government" ? "TNSTC" : "Mini Bus");
+            const free = type === "government" ? document.getElementById("freeForWomen").value : "N/A";
+            const from = document.getElementById("from").value;
+            const to = document.getElementById("to").value;
+            const timeInput = document.getElementById("time").value;
+            const district = document.getElementById("district").value;
+            const city = document.getElementById("city").value;
+
+            const time = new Date(`1970-01-01T${timeInput}`).toLocaleTimeString([], {
+                hour: '2-digit',
+                minute: '2-digit',
+                hour12: true
+            });
+
+            const data = {
+                type,
+                name,
+                free,
+                from,
+                to,
+                time,
+                district,
+                city
+            };
+
+            const oldData = JSON.parse(localStorage.getItem("busTimings") || "[]");
+            oldData.push(data);
+            localStorage.setItem("busTimings", JSON.stringify(oldData));
+
+            alert("✅ Bus timing saved!");
+            document.getElementById("busForm").reset();
+            toggleBusFields();
+        }
+
+        window.onload = () => {
+            const savedTheme = localStorage.getItem("theme") || "modern";
+            document.body.className = savedTheme;
+        };
+    </script>
+</body>
+
+</html>

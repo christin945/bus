@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rajapalayam - Bus Stops</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            padding-bottom: 60px;
+            transition: background 0.3s, color 0.3s;
+        }
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            font-weight: 600;
+            font-size: 18px;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            backdrop-filter: blur(8px);
+        }
+        
+        .back-button {
+            text-decoration: none;
+            font-size: 20px;
+            color: inherit;
+        }
+        
+        .header-title {
+            flex: 1;
+            text-align: center;
+        }
+        
+        .stop-link {
+            display: block;
+            width: calc(100% - 40px);
+            margin: 10px auto;
+            padding: 14px;
+            font-size: 16px;
+            text-align: left;
+            border-radius: 10px;
+            text-decoration: none;
+            background: rgba(255, 255, 255, 0.08);
+            color: inherit;
+            transition: background 0.2s ease;
+        }
+        
+        .stop-link:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+        /* Themes */
+        
+        body.light {
+            background: #f3f5f8;
+            color: #222;
+        }
+        
+        body.light .stop-link {
+            background: #fff;
+            color: #000;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        body.light header {
+            background: #ffffff;
+            color: #222;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        body.dark {
+            background: #121212;
+            color: #f1f1f1;
+        }
+        
+        body.dark .stop-link {
+            background: #1e1e1e;
+        }
+        
+        body.dark header {
+            background: #1e1e1e;
+        }
+        
+        body.modern {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+        
+        body.modern .stop-link {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        body.modern header {
+            background: rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <a href="virudhunagar.html" class="back-button">←</a>
+        <div class="header-title">Rajapalayam - Bus Stops</div>
+        <div style="width: 20px;"></div>
+    </header>
+
+    <div style="padding-top: 80px;">
+        <a href="rajnew.html" class="stop-link">Rajapalayam New Bus Stand (Central TNSTC terminal)</a>
+        <a href="#" class="stop-link">Rajapalayam Old Bus Stand (near railway station)</a>
+        <a href="#" class="stop-link">PSK Nagar Bus Stop</a>
+        <a href="#" class="stop-link">Sankaran Kovil Mukku Stop (near Thoppupatti)</a>
+        <a href="#" class="stop-link">Jayavilas Transport Bus Depot</a>
+        <a href="#" class="stop-link">TNSTC Bus Depot (Avarampatti area)</a>
+        <a href="#" class="stop-link">School Bus Stop (local school board)</a>
+        <a href="#" class="stop-link">Cotton Market Bus Stop</a>
+        <a href="#" class="stop-link">Chidamparapuram Bus Stop</a>
+        <a href="#" class="stop-link">Cholapuram Bus Stop</a>
+        <a href="#" class="stop-link">RR Nagar Bus Stop</a>
+        <a href="#" class="stop-link">Ponnagaram Bus Stop</a>
+        <a href="#" class="stop-link">Mani Nagar Bus Stop</a>
+        <a href="#" class="stop-link">Andal Puram Bus Stop</a>
+        <a href="#" class="stop-link">VOC Nagar Bus Stop (Velayuthapuram)</a>
+        <a href="#" class="stop-link">Velayuthapuram Bus Stop</a>
+        <a href="#" class="stop-link">Somusigapuram Bus Stop</a>
+        <a href="#" class="stop-link">Bethanachi Amman Bus Stop</a>
+        <a href="#" class="stop-link">Ram Nagar Bus Stop</a>
+        <a href="#" class="stop-link">Indira Nagar Bus Stop</a>
+        <a href="#" class="stop-link">Kalangapperi Bus Stop</a>
+        <a href="#" class="stop-link">Puthur Bus Stop (Kalangaperi Pudur)</a>
+        <a href="#" class="stop-link">Krishnapuram Bus Stop</a>
+        <a href="#" class="stop-link">Ayyanapuram Bus Stop (Chatrapatti area)</a>
+        <a href="#" class="stop-link">SNPM Bus Stop (Sundararajapuram)</a>
+        <a href="#" class="stop-link">Dhalavaipuram Bus Stand</a>
+        <a href="#" class="stop-link">Panjumarket Bus Stop (Rajapalayam town vicinity)</a>
+        <a href="#" class="stop-link">Perumal Patti Bus Stop (Cholapuram)</a>
+        <a href="#" class="stop-link">Arasaradi Bus Stop (Dhalavaipuram region)</a>
+        <a href="#" class="stop-link">Seithur Bus Stop</a>
+        <a href="#" class="stop-link">Vanniyampatti Vilakku Bus Stop (Srivilliputtur border)</a>
+    </div>
+
+    <script>
+        window.onload = () => {
+            const savedTheme = localStorage.getItem("theme") || "modern";
+            document.body.className = savedTheme;
+        };
+    </script>
+</body>
+
+</html>
